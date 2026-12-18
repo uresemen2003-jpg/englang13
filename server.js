@@ -56,7 +56,9 @@ const server=http.createServer(async(req,res)=>{
   const valid=user===ADMIN_USER&&pass.length===ADMIN_PASSWORD.length&&crypto.timingSafeEqual(Buffer.from(pass),Buffer.from(ADMIN_PASSWORD));
   if(!valid){a.n++;if(a.n>=5){a.n=0;a.until=Date.now()+600000;}attempts.set(ip,a);return json(res,401,{error:'Неверный логин или пароль'});}
   attempts.delete(ip);const sid=crypto.randomBytes(32).toString('hex');sessions.set(sid,{expires:Date.now()+28800000});
-  res.setHeader('Set-Cookie',`skyra_session=${encodeURIComponent(sid+'.'+sign(sid))}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800${process.env.NODE_ENV==='production'?'; Secure':''}`);
+  const forwardedProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
+  const isHttps = forwardedProto === 'https' || Boolean(req.socket.encrypted);
+  res.setHeader('Set-Cookie',`skyra_session=${encodeURIComponent(sid+'.'+sign(sid))}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800${isHttps?'; Secure':''}`);
   return json(res,200,{ok:true});
  }
  if(req.method==='POST'&&url.pathname==='/api/logout'){const s=session(req);if(s){const token=parseCookies(req).skyra_session||'';sessions.delete(token.split('.')[0]);}res.setHeader('Set-Cookie','skyra_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0');return json(res,200,{ok:true});}
