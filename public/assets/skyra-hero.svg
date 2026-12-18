@@ -1,12 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
-<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0b4b83"/><stop offset="1" stop-color="#07162d"/></linearGradient><linearGradient id="rock" x2="0" y2="1"><stop stop-color="#607f9d"/><stop offset="1" stop-color="#172b49"/></linearGradient><linearGradient id="grass" x2="0" y2="1"><stop stop-color="#4be0c1"/><stop offset="1" stop-color="#158b85"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="18"/></filter></defs>
-<rect width="900" height="600" fill="url(#sky)"/><circle cx="650" cy="170" r="115" fill="#1bd7f4" opacity=".16" filter="url(#glow)"/><g fill="#b9e9ff" opacity=".7"><circle cx="140" cy="120" r="3"/><circle cx="260" cy="90" r="2"/><circle cx="770" cy="300" r="3"/><circle cx="520" cy="70" r="2"/><circle cx="80" cy="300" r="2"/></g>
-<path d="M170 365 Q260 270 360 310 Q460 190 570 300 Q690 245 770 360 L710 450 L250 450Z" fill="#1b6383" opacity=".45"/>
-<path d="M120 390 Q250 300 380 345 Q500 255 640 330 Q760 300 820 390 L740 465 L190 465Z" fill="#1d7c8b" opacity=".55"/>
-<path d="M115 385 Q260 305 390 350 Q520 260 650 335 Q760 300 825 390 L760 445 Q500 420 180 455Z" fill="url(#grass)"/>
-<path d="M180 445 L760 435 L670 510 L600 535 L520 565 L410 555 L330 520 L250 490Z" fill="url(#rock)"/>
-<path d="M330 430 L410 470 L470 440 L540 485 L600 440 L670 465 L600 520 L520 540 L430 530 L350 490Z" fill="#263e5e" opacity=".9"/>
-<g fill="#0b273d"><path d="M270 350l-12-85 20-40 20 40-12 85z"/><path d="M250 290l28-40 28 40z"/><path d="M630 325l-10-72 18-34 18 34-10 72z"/><path d="M610 275l28-38 28 38z"/></g>
-<g fill="#19d7f4" opacity=".8"><circle cx="450" cy="280" r="8"/><circle cx="480" cy="250" r="4"/><circle cx="390" cy="300" r="5"/></g>
-<path d="M0 520 Q200 480 380 525 T900 510 V600 H0Z" fill="#061326" opacity=".55"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" role="img" aria-label="Парящий кубический остров SKYRA MC">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#167ac2"/><stop offset=".58" stop-color="#69c8f3"/><stop offset="1" stop-color="#d8f4ff"/></linearGradient>
+ <linearGradient id="grassTop" x2="0" y2="1"><stop stop-color="#a8e878"/><stop offset="1" stop-color="#4cae5d"/></linearGradient>
+ <linearGradient id="soilL" x2="1" y2="1"><stop stop-color="#a8754d"/><stop offset="1" stop-color="#68442f"/></linearGradient>
+ <linearGradient id="soilR" x2="1" y2="1"><stop stop-color="#82583c"/><stop offset="1" stop-color="#493b38"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="22"/></filter>
+</defs>
+<rect width="1000" height="680" rx="34" fill="url(#sky)"/>
+<circle cx="790" cy="135" r="68" fill="#fff3ba" opacity=".8"/>
+<g fill="#fff" opacity=".72">
+ <path d="M92 180c-1-26 20-46 47-46 12-29 54-39 79-17 30-7 58 16 56 46 23 4 35 24 30 43H112c-13-5-20-14-20-26z"/>
+ <path d="M670 270c0-20 17-36 38-36 9-22 41-30 60-13 23-5 44 12 43 35 18 3 27 18 23 33H686c-10-4-16-11-16-19z"/>
+ <path d="M-20 410c0-17 14-30 31-30 8-18 34-25 50-11 19-4 36 10 35 29 15 3 23 15 19 27H-7c-8-3-13-9-13-15z"/>
+</g>
+<ellipse cx="505" cy="574" rx="310" ry="45" fill="#164b78" opacity=".25" filter="url(#shadow)"/>
+<g opacity=".95" fill="#fff"><path d="M160 525c0-26 21-47 47-47 12-28 53-38 78-16 29-7 57 16 55 45 22 4 34 23 29 42H180c-13-5-20-13-20-24z"/><path d="M670 500c0-22 18-40 40-40 10-24 45-32 66-14 25-6 49 14 47 39 20 3 30 20 26 36H687c-11-4-17-12-17-21z"/></g>
+<!-- floating island top -->
+<path d="M190 350 480 220 805 332 510 474Z" fill="#3d9b54"/>
+<path d="M190 350 510 474 510 525 190 400Z" fill="url(#soilL)"/>
+<path d="M510 474 805 332 805 388 510 525Z" fill="url(#soilR)"/>
+<path d="M190 350 480 220 805 332 510 474Z" fill="url(#grassTop)"/>
+<!-- blocky grass patches -->
+<path d="M280 342 405 286 470 311 346 368Z" fill="#b9ed83"/>
+<path d="M570 290 655 326 737 290 652 258Z" fill="#7bd36b"/>
+<path d="M420 385 510 348 575 373 490 414Z" fill="#65c65f"/>
+<!-- blocky dirt strata -->
+<path d="M260 388 330 416 330 442 260 414Z" fill="#7a4f37"/><path d="M350 425 415 450 415 477 350 451Z" fill="#bd8652"/>
+<path d="M620 420 695 384 695 411 620 448Z" fill="#5c4639"/><path d="M700 381 770 348 770 375 700 409Z" fill="#b47b4d"/>
+<path d="M450 492 510 516 510 543 450 519Z" fill="#5b4235"/><path d="M540 488 600 459 600 486 540 516Z" fill="#a16b46"/>
+<!-- trees -->
+<g>
+ <path d="M340 315v-72h20v72z" fill="#805437"/><path d="M302 260 350 180 398 260Z" fill="#26764d"/><path d="M310 230 350 155 390 230Z" fill="#31965a"/><path d="M322 200 350 145 378 200Z" fill="#49ae66"/>
+ <path d="M690 320v-65h18v65z" fill="#805437"/><path d="M657 270 699 205 741 270Z" fill="#26764d"/><path d="M664 245 699 188 734 245Z" fill="#31965a"/>
+</g>
+<!-- small cubic house -->
+<path d="M475 290 530 264 590 289 535 316Z" fill="#f3d9a2"/><path d="M475 290 535 316 535 369 475 343Z" fill="#b77c52"/><path d="M535 316 590 289 590 342 535 369Z" fill="#d39a61"/><path d="M464 288 531 253 601 283 535 318Z" fill="#a84f43"/><path d="M490 299 532 278 576 296 534 318Z" fill="#d66b51"/>
+<path d="M516 328 535 337 535 368 516 359Z" fill="#4a6b83"/><path d="M551 322 571 313 571 333 551 342Z" fill="#8de5ff"/>
+<!-- crystals -->
+<g><path d="M250 315 264 280 278 315 264 326Z" fill="#6ceaff"/><path d="M264 280 274 311 264 326Z" fill="#b8f5ff"/><path d="M755 335 768 301 782 329 768 342Z" fill="#6ceaff"/><path d="M768 301 779 326 768 342Z" fill="#b8f5ff"/></g>
+<!-- foreground sparkle -->
+<g fill="#fff"><path d="M180 270v20m-10-10h20M830 190v22m-11-11h22M610 130v15m-8-8h16" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<text x="500" y="625" text-anchor="middle" fill="#f4fbff" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="5" opacity=".9">SKYBLOCK · SKYRA MC</text>
 </svg>
