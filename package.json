@@ -1,0 +1,8 @@
+{
+  "name": "skyra-mc-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SKYRA MC website and admin panel",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" }
+}
