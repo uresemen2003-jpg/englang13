@@ -1,13 +1,64 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07152b"><meta name="description" content="SKYRA MC — твой мир над облаками. Minecraft SkyBlock."><title>SKYRA MC — Твой мир над облаками</title><link rel="stylesheet" href="/style.css"></head>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eaf8ff">
+  <meta name="description" content="SKYRA MC — твой мир над облаками. Minecraft SkyBlock, острова, приключения и своё сообщество.">
+  <title>SKYRA MC — Твой мир над облаками</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
 <body>
-<header class="top"><a class="brand" href="#"><span class="crown">♛</span> SKYRA <b>MC</b></a><nav><a class="active" href="#home">Главная</a><a href="#donate">Донат</a><a href="#info">Информация</a><a href="#bans">Банлист</a><a href="#news">Новости</a></nav><a class="admin-link" href="/admin">Администрирование</a></header>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#home" aria-label="SKYRA MC — главная"><span class="brand-mark">S</span><span class="brand-name">SKYRA <b>MC</b></span></a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a class="active" href="#home">Главная</a><a href="#modes">Режим</a><a href="#donate">Магазин</a><a href="#news">Новости</a><a href="#rules">Правила</a>
+    </nav>
+    <div class="header-actions"><a class="vk-link" href="https://vk.ru/skyramc" target="_blank" rel="noopener">Сообщество VK <span>↗</span></a><a class="admin-link" href="/admin" aria-label="Админ-панель">Войти</a></div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
 <main>
-<section class="hero" id="home"><div class="hero-copy"><div class="eyebrow">MINECRAFT SKYBLOCK · 1.20.1–1.21.x</div><h1>SKYRA <em>MC</em></h1><h2>Твой мир над облаками</h2><p>Создавай остров, развивайся, исследуй мир и играй вместе с друзьями.</p><div class="actions"><button class="primary" id="copyIp">Начать играть</button><a class="secondary" href="#donate">Открыть донат</a></div><div class="copy-note" id="copyNote">IP: <strong id="ipText">play.skyramc.ru</strong></div></div><div class="hero-art"><img src="/assets/skyra-hero.svg" alt="Парящий остров SKYRA MC"></div></section>
-<section class="serverbar"><div><small>IP СЕРВЕРА</small><strong id="serverIp">play.skyramc.ru</strong></div><div><small>ИГРОКИ ОНЛАЙН</small><strong id="online">— / 500</strong></div><div><small>ВЕРСИЯ</small><strong id="version">1.20.1 – 1.21.x</strong></div><div class="status"><i></i><span id="status">Статус уточняется</span></div></section>
-<section class="tiles"><a class="tile" href="#donate"><span class="tile-icon">♛</span><h3>Донат</h3><p>Привилегии и дополнительные возможности.</p><span class="more">Подробнее →</span></a><a class="tile" href="#info"><span class="tile-icon">▤</span><h3>Информация</h3><p>Правила, особенности режима и полезные гайды.</p><span class="more">Подробнее →</span></a><a class="tile" href="#bans"><span class="tile-icon">⛨</span><h3>Банлист</h3><p>Проверка действующих блокировок.</p><span class="more">Подробнее →</span></a></section>
-<section class="content-grid"><div class="panel" id="donate"><div class="section-head"><div><span class="eyebrow">ПОДДЕРЖИ ПРОЕКТ</span><h2>Донат-магазин</h2></div></div><div id="donationList" class="donation-list"></div><p class="muted small">Покупки пока не подключены. Каталог и цены настраиваются администрацией.</p></div><aside class="panel" id="news"><div class="section-head"><div><span class="eyebrow">БУДЬ В КУРСЕ</span><h2>Новости проекта</h2></div></div><div id="newsList" class="news-list"></div></aside></section>
-<section class="content-grid lower"><div class="panel" id="info"><span class="eyebrow">О ПРОЕКТЕ</span><h2>Твой остров — твоя история</h2><p id="description">SkyBlock с кастомным контентом, островами, миссиями и уютным сообществом.</p><div class="info-pills"><span>Острова и улучшения</span><span>Кастомные предметы</span><span>Миссии и развитие</span></div><h3>Правила сервера</h3><ol class="rules"><li>Уважай игроков и администрацию.</li><li>Не используй читы и сторонние преимущества.</li><li>Не мешай игровому процессу других игроков.</li><li>Следуй указаниям администрации.</li></ol></div><div class="panel" id="bans"><span class="eyebrow">ПРОВЕРКА НАКАЗАНИЙ</span><h2>Банлист</h2><div class="search"><input id="banSearch" placeholder="Ник игрока..." autocomplete="off"><button id="searchBan">Найти</button></div><div id="banResults" class="ban-results"><p class="muted">Введите ник, чтобы проверить список блокировок.</p></div></div></section>
-<section class="community"><div><span class="eyebrow">ИГРАЕМ ВМЕСТЕ</span><h2>Присоединяйся к SKYRA MC</h2><p>Следи за новостями и общайся с игроками.</p></div><div class="community-actions"><a class="secondary" id="discordLink" href="#">Discord</a><a class="primary" id="telegramLink" href="#">Telegram</a></div></section>
-</main><footer><a class="brand" href="#"><span class="crown">♛</span> SKYRA <b>MC</b></a><span>© 2026 SKYRA MC. Все права защищены.</span><span><a href="#info">Правила</a> · <a href="#news">Новости</a> · <a href="mailto:support@skyramc.ru">Поддержка</a></span></footer>
-<script src="/app.js"></script></body></html>
+<section class="hero" id="home">
+  <div class="hero-sky"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="brand-kicker"><span class="kicker-line"></span> MINECRAFT SKYBLOCK · ТВОЁ НОВОЕ ПРИКЛЮЧЕНИЕ</div>
+      <h1>ТВОЙ МИР<br><span>НАД ОБЛАКАМИ</span></h1>
+      <p class="hero-lead">Начни с маленького острова. Построй свой большой мир. Развивайся, открывай новые возможности и играй вместе с друзьями.</p>
+      <div class="hero-buttons"><button class="button button-main" id="copyIp">Начать играть <span class="button-arrow">→</span></button><a class="button button-ghost" href="#modes">Исследовать сервер</a></div>
+      <div class="hero-address"><span class="address-dot"></span><span>АДРЕС СЕРВЕРА</span><strong id="ipText">play.skyramc.ru</strong><button id="copyAddress" aria-label="Скопировать адрес" title="Скопировать IP">▢</button></div>
+      <div class="copy-note" id="copyNote" aria-live="polite"></div>
+    </div>
+    <div class="hero-visual"><div class="visual-cloud cloud-one"></div><div class="visual-cloud cloud-two"></div><div class="visual-orbit"></div><img src="/assets/skyra-hero.svg" alt="Зелёный парящий остров с домиком и деревьями в мире SKYRA MC"><span class="visual-stamp">ТВОЯ<br>ИСТОРИЯ<br><b>НАЧИНАЕТСЯ</b></span></div>
+  </div>
+  <div class="hero-bottom"><span>СОЗДАЙ СВОЙ ОСТРОВ</span><span class="hero-bottom-line"></span><span>ОТКРОЙ НОВЫЕ ВЫСОТЫ</span></div>
+</section>
+<section class="server-strip" aria-label="Информация о сервере">
+  <div class="server-cell"><span class="server-icon">⌘</span><div><small>АДРЕС СЕРВЕРА</small><strong id="serverIp">play.skyramc.ru</strong></div></div>
+  <div class="server-cell"><span class="server-icon">◉</span><div><small>ИГРОКИ ОНЛАЙН</small><strong id="online">— / 500</strong></div></div>
+  <div class="server-cell"><span class="server-icon">▦</span><div><small>ВЕРСИЯ</small><strong id="version">1.20.1 – 1.21.x</strong></div></div>
+  <div class="server-state"><i></i><span id="status">Статус уточняется</span></div>
+</section>
+<section class="section modes-section" id="modes">
+  <div class="section-heading"><div><span class="section-kicker">МИР SKYRA</span><h2>Здесь начинается <em>твоё приключение</em></h2></div><p>Небольшой остров — только начало. Впереди целый мир возможностей.</p></div>
+  <div class="mode-grid">
+    <article class="mode-card mode-main"><div class="mode-art mode-art-island"><span class="art-label">01 / ТВОЯ ТЕРРИТОРИЯ</span><div class="mini-island"><span class="mini-tree"></span><span class="mini-house"></span></div></div><div class="mode-content"><span class="mode-tag">ОСНОВНОЙ РЕЖИМ</span><h3>SkyBlock</h3><p>Создавай остров с нуля, добывай ресурсы, расширяй владения и строй собственную империю в небе.</p><a href="#info" class="text-link">Узнать о режиме <b>→</b></a></div></article>
+    <article class="mode-card mode-community"><div class="mode-art mode-art-community"><span class="art-label">02 / ИГРАЕМ ВМЕСТЕ</span><div class="floating-block block-a"></div><div class="floating-block block-b"></div><div class="floating-block block-c"></div></div><div class="mode-content"><span class="mode-tag">СВОЁ СООБЩЕСТВО</span><h3>Играй с друзьями</h3><p>Знакомься с игроками, объединяйся, делись идеями и становись частью SKYRA.</p><a href="https://vk.ru/skyramc" target="_blank" rel="noopener" class="text-link">Наше сообщество <b>↗</b></a></div></article>
+    <article class="mode-card mode-growth"><div class="mode-art mode-art-growth"><span class="art-label">03 / ТВОЙ ПРОГРЕСС</span><div class="growth-mountain"><i></i><i></i><i></i></div></div><div class="mode-content"><span class="mode-tag">РАЗВИТИЕ И ОТКРЫТИЯ</span><h3>Расти и открывай</h3><p>Улучшай остров, ставь цели и шаг за шагом открывай новые горизонты.</p><a href="#info" class="text-link">Подробнее <b>→</b></a></div></article>
+  </div>
+</section>
+<section class="feature-band" id="info"><div class="feature-inner"><div class="feature-copy"><span class="section-kicker">НЕБО — НЕ ПРЕДЕЛ</span><h2>Построй мир,<br><em>который будет твоим</em></h2><p id="description">SkyBlock с островами, миссиями, улучшениями и уютным сообществом. Твой путь — твои правила и твоя история.</p><div class="feature-points"><span><b>01</b> Развивай остров</span><span><b>02</b> Собирай ресурсы</span><span><b>03</b> Играй вместе</span></div></div><div class="feature-art"><img src="/assets/skyra-hero.svg" alt="Остров SKYRA среди облаков"></div></div></section>
+<section class="section shop-section" id="donate"><div class="section-heading"><div><span class="section-kicker">МАГАЗИН ПРОЕКТА</span><h2>Поддержи <em>SKYRA MC</em></h2></div><p>Дополнительные возможности и приятные бонусы для твоего приключения.</p></div><div id="donationList" class="donation-list"></div><div class="shop-note"><span class="shop-note-icon">i</span><span>Каталог и условия покупки публикуются администрацией проекта. Перед покупкой ознакомься с описанием товара.</span></div></section>
+<section class="section news-rules"><div class="news-panel panel-light" id="news"><div class="section-heading compact"><div><span class="section-kicker">САМОЕ ВАЖНОЕ</span><h2>Новости <em>проекта</em></h2></div><a class="text-link" href="https://vk.ru/skyramc" target="_blank" rel="noopener">Все новости <b>↗</b></a></div><div id="newsList" class="news-list"></div></div>
+<div class="rules-panel panel-light" id="rules"><span class="section-kicker">ИГРАЕМ ЧЕСТНО</span><h2>Несколько простых <em>правил</em></h2><p>Уважение друг к другу — основа хорошего игрового сообщества.</p><ol class="rules-list"><li><b>01</b><span>Уважай игроков и администрацию.</span></li><li><b>02</b><span>Не используй читы и запрещённые преимущества.</span></li><li><b>03</b><span>Не мешай другим получать удовольствие от игры.</span></li><li><b>04</b><span>Следуй правилам и указаниям администрации.</span></li></ol><a class="text-link" href="https://vk.ru/skyramc" target="_blank" rel="noopener">Задать вопрос администрации <b>↗</b></a></div></section>
+<section class="section ban-section" id="bans"><div class="ban-copy"><span class="section-kicker">ПРОЗРАЧНОСТЬ ПРОЕКТА</span><h2>Проверка <em>наказаний</em></h2><p>Узнай, есть ли действующие блокировки по нику игрока.</p></div><div class="ban-box"><div class="search"><input id="banSearch" placeholder="Введи ник игрока..." autocomplete="off"><button id="searchBan">Проверить <b>→</b></button></div><div id="banResults" class="ban-results"><p class="muted">Введите ник, чтобы проверить список блокировок.</p></div></div></section>
+<section class="community-cta"><div class="cta-decoration"></div><div class="cta-copy"><span class="section-kicker">УВИДИМСЯ В ИГРЕ</span><h2>Твой остров уже <em>ждёт тебя</em></h2><p>Присоединяйся к SKYRA MC и начни строить свою историю.</p></div><div class="cta-actions"><button class="button button-main" id="copyIpBottom">Скопировать IP <span>→</span></button><a class="button button-white" href="https://vk.ru/skyramc" target="_blank" rel="noopener">Группа ВКонтакте ↗</a></div></section>
+</main>
+<footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark">S</span><span class="brand-name">SKYRA <b>MC</b></span></a><span>© 2026 SKYRA MC. ТВОЙ МИР НАД ОБЛАКАМИ.</span><div><a href="#rules">Правила</a><a href="#news">Новости</a><a href="/admin">Администрирование</a></div></footer>
+<script src="/app.js"></script>
+</body></html>
